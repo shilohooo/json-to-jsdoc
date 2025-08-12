@@ -1,5 +1,5 @@
 import { DOT, EMPTY_STR, ROOT_TYPE_NAME } from '../constants'
-import { ConvertOption, type CustomType, type Property } from '../types/global'
+import type { ConvertOption, CustomType, Property } from '../types/global'
 import { detectValType } from './type-detect'
 import { pascalCase } from 'change-case'
 import pluralize from 'pluralize-esm'
@@ -53,7 +53,7 @@ export function generateProps(flattenedObj: Record<string, any>, option: Convert
         parentPath,
         path: key,
         value: flattenedObj[key],
-        type: detectValType(key, flattenedObj[key]),
+        type: detectValType(key, flattenedObj[key])
       })
       continue
     }
@@ -75,7 +75,7 @@ export function generateProps(flattenedObj: Record<string, any>, option: Convert
         parentPath,
         path: pathWithoutBrackets,
         value: flattenedObj[key],
-        type: '',
+        type: ''
       }
 
       if (i !== keyArr.length - 1) {
@@ -111,7 +111,7 @@ export function generateTypes(props: Property[], option: ConvertOption): CustomT
     const typeName = pascalCase(pluralize.singular(path))
     return ({
       typeName: `${option.typePrefix ?? ''}${typeName}${option.typeSuffix ?? ''}`,
-      props: props.filter(p => p.parentPath === path),
+      props: props.filter(p => p.parentPath === path)
     })
   })
 }
